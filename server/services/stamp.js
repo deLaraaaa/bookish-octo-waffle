@@ -31,7 +31,7 @@ async function stampImage(pdfBuffer, imageBuffer, { xFrac, yFracTop, widthFrac, 
   if (!type) throw new HttpError(400, 'invalid_image');
 
   const bytes = toStandaloneBytes(imageBuffer);
-  const pdf = await PDFDocument.load(pdfBuffer);
+  const pdf = await PDFDocument.load(pdfBuffer, { updateMetadata: false });
   const img = type === 'jpg' ? await pdf.embedJpg(bytes) : await pdf.embedPng(bytes);
 
   const pages = pdf.getPages();
